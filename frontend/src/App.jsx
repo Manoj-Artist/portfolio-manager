@@ -1,6 +1,6 @@
 import React from "react";
 import { Navigate, Route, Routes } from "react-router-dom";
-import Navbar from "./components/Navbar.jsx";
+import Layout from "./components/Layout.jsx";
 import ProtectedRoute from "./components/ProtectedRoute.jsx";
 import Dashboard from "./pages/Dashboard.jsx";
 import Login from "./pages/Login.jsx";
@@ -12,8 +12,7 @@ import Skills from "./pages/Skills.jsx";
 const ProtectedLayout = ({ children }) => {
   return (
     <ProtectedRoute>
-      <Navbar />
-      <main className="page-shell">{children}</main>
+      <Layout>{children}</Layout>
     </ProtectedRoute>
   );
 };
