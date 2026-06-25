@@ -1,4 +1,5 @@
 const path = require("path");
+const dns = require("dns");
 const express = require("express");
 const mongoose = require("mongoose");
 const dotenv = require("dotenv");
@@ -10,6 +11,7 @@ const skillRoutes = require("./routes/skills");
 const mediaRoutes = require("./routes/media");
 
 dotenv.config();
+dns.setServers(["8.8.8.8", "1.1.1.1"]);
 
 const app = express();
 const PORT = process.env.PORT || 5000;
@@ -37,4 +39,3 @@ mongoose
   .catch((error) => {
     console.error("MongoDB connection error:", error.message);
   });
-
